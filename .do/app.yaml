@@ -1,0 +1,156 @@
+# Swapify - DigitalOcean App Platform spec
+# Recovery snapshot: 2026-12-02 (app id 70eb9e7b-a560-42bf-8fb7-589823d02aa8)
+#
+# Secret values are placeholders. Fill them in before applying:
+#   doctl apps update <app-id> --spec .do/app.yaml
+# Secrets: DATABASE_URL, AUTH_SECRET, RESEND_API_KEY, STRIPE_SECRET_KEY,
+# STRIPE_WEBHOOK_SECRET, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+name: swapify
+region: lon
+vpc:
+  id: 07121c8c-c523-4cc3-b2a0-58442a291c50
+domains:
+  - domain: swapifyuk.com
+    type: PRIMARY
+  - domain: www.swapifyuk.com
+    type: ALIAS
+  - domain: api.swapifyuk.com
+    type: ALIAS
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED
+ingress:
+  rules:
+    - match:
+        authority:
+          exact: api.swapifyuk.com
+        path:
+          prefix: /
+      component:
+        name: api
+    - match:
+        path:
+          prefix: /
+      component:
+        name: web
+services:
+  - name: web
+    github:
+      repo: adeyeyesamuel409-svg/swapify
+      branch: r3.35-isolated
+      deploy_on_push: true
+    dockerfile_path: apps/web/Dockerfile
+    source_dir: /
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /
+      initial_delay_seconds: 30
+      period_seconds: 30
+      timeout_seconds: 10
+      success_threshold: 1
+      failure_threshold: 10
+    envs:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://api.swapifyuk.com
+        scope: RUN_AND_BUILD_TIME
+        type: GENERAL
+      - key: API_URL
+        value: https://api.swapifyuk.com
+        scope: RUN_AND_BUILD_TIME
+        type: GENERAL
+      - key: NEXT_PUBLIC_IMAGE_BASE_URL
+        value: https://swapify-images-prod.lon1.digitaloceanspaces.com
+        scope: RUN_AND_BUILD_TIME
+        type: GENERAL
+      - key: AUTH_SECRET
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+  - name: api
+    github:
+      repo: adeyeyesamuel409-svg/swapify
+      branch: r3.35-isolated
+      deploy_on_push: true
+    dockerfile_path: apps/api/Dockerfile
+    source_dir: /
+    http_port: 4000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 30
+      period_seconds: 30
+      timeout_seconds: 10
+      success_threshold: 1
+      failure_threshold: 10
+    envs:
+      - key: DATABASE_URL
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: AUTH_SECRET
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: APP_ROLE
+        value: api
+        scope: RUN_TIME
+        type: GENERAL
+      - key: RESEND_API_KEY
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: EMAIL_FROM
+        value: Swapify <noreply@swapifyuk.com>
+        scope: RUN_TIME
+        type: GENERAL
+      - key: STRIPE_SECRET_KEY
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: STRIPE_WEBHOOK_SECRET
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: WEB_BASE_URL
+        value: https://swapifyuk.com
+        scope: RUN_TIME
+        type: GENERAL
+      - key: STORAGE_DRIVER
+        value: s3
+        scope: RUN_TIME
+        type: GENERAL
+      - key: S3_ENDPOINT
+        value: https://lon1.digitaloceanspaces.com
+        scope: RUN_TIME
+        type: GENERAL
+      - key: AWS_REGION
+        value: lon1
+        scope: RUN_TIME
+        type: GENERAL
+      - key: S3_BUCKET
+        value: swapify-images-prod
+        scope: RUN_TIME
+        type: GENERAL
+      - key: S3_PREFIX
+        value: uploads
+        scope: RUN_TIME
+        type: GENERAL
+      - key: CDN_BASE_URL
+        value: https://swapify-images-prod.lon1.digitaloceanspaces.com
+        scope: RUN_TIME
+        type: GENERAL
+      - key: AWS_ACCESS_KEY_ID
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: AWS_SECRET_ACCESS_KEY
+        value: REPLACE_ME
+        scope: RUN_TIME
+        type: SECRET
+      - key: LOG_LEVEL
+        value: info
+        scope: RUN_TIME
+        type: GENERAL
