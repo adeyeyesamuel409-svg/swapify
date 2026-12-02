@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession, signIn } from "next-auth/react";
 import { createItem, formatPence, uploadImages } from "@/lib/api";
-import { takePendingPhoto } from "@/lib/pending-photo";
 import ItemImage from "@/components/ItemImage";
 import MobileActionBar from "@/components/MobileActionBar";
 import { CATEGORIES, CONDITIONS, CATEGORY_LABELS, CONDITION_LABELS } from "@swapify/shared";
@@ -45,7 +44,7 @@ export default function PostItemPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const pickFiles = async (files: FileList | File[] | null) => {
+  const pickFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     setError("");
     setUploading(true);
@@ -85,18 +84,6 @@ export default function PostItemPage() {
     next.splice(to, 0, moved);
     setImages(next);
   };
-
-  // Camera shortcut: a photo captured by the hero camera button is handed over
-  // here and lands straight in the uploader.
-  useEffect(() => {
-    const pending = takePendingPhoto();
-    if (!pending) return;
-    const timer = setTimeout(() => {
-      void pickFiles([pending]);
-    }, 0);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   if (status === "loading") return <p className="mx-auto mt-20 text-muted">Loading...</p>;
 

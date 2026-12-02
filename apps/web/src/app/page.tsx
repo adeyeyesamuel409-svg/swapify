@@ -1,10 +1,12 @@
 import { fetchItems, type ApiItem } from "@/lib/api";
 import HeroSection from "@/components/home/HeroSection";
 import StatsStrip from "@/components/home/StatsStrip";
-import CategoryAnchors from "@/components/home/CategoryAnchors";
+import CategoryStrip from "@/components/home/CategoryStrip";
 import DiscoveryFeedSection from "@/components/home/DiscoveryFeedSection";
-import LocalCommunityBand from "@/components/home/LocalCommunityBand";
-import HowItWorksProtectedBand from "@/components/home/HowItWorksProtectedBand";
+import CommunityBand from "@/components/home/CommunityBand";
+import LocalBand from "@/components/home/LocalBand";
+import HowItWorksSection from "@/components/home/HowItWorksSection";
+import ProtectedBand from "@/components/home/ProtectedBand";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 
 export default async function Home() {
@@ -22,10 +24,12 @@ export default async function Home() {
     <>
       <HeroSection />
       <StatsStrip />
-      <CategoryAnchors />
+      <CategoryStrip />
       <DiscoveryFeedSection items={active} />
-      <LocalCommunityBand />
-      <HowItWorksProtectedBand />
+      <CommunityBand />
+      <LocalBand />
+      <HowItWorksSection />
+      <ProtectedBand />
       <FinalCtaSection />
     </>
   );
