@@ -7,25 +7,25 @@ import { MapPin, Store } from "lucide-react";
 
 export default function DiscoveryFeedSection({ items }: { items: ApiItem[] }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <SectionHeader
         eyebrow="Near you"
-        title="Local discovery feed"
-        description="Fresh listings from swappers nearby. Trust signals and fair values, built in."
+        title="Fresh near you"
+        description="New listings from swappers nearby."
         actionHref="/browse"
         actionLabel="Browse all"
       />
 
       {items.length > 0 ? (
-        <Stagger className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.slice(0, 9).map((item) => (
+        <Stagger className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          {items.slice(0, 20).map((item) => (
             <StaggerItem key={item.id}>
               <ItemCard item={item} />
             </StaggerItem>
           ))}
         </Stagger>
       ) : (
-        <div className="mt-8 rounded-card border border-dashed border-line bg-surface px-6 py-14 text-center">
+        <div className="mt-6 rounded-card border border-dashed border-line bg-surface px-6 py-14 text-center">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-pill bg-primary/10 text-primary-soft">
             <Store className="h-7 w-7" aria-hidden />
           </span>

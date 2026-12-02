@@ -147,8 +147,14 @@ export default function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <SearchForm className="hidden w-56 xl:block" />
+          <SearchForm className="hidden w-56 lg:block" />
           <div className="hidden items-center gap-2.5 sm:flex">
+            <Link
+              href="/post"
+              className="flex min-h-[44px] items-center rounded-btn bg-brand px-4 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110"
+            >
+              Sell
+            </Link>
             <ThemeToggle />
             {session?.user && (
               <Link
@@ -198,6 +204,13 @@ export default function SiteHeader() {
             ))}
           </nav>
           <div className="mt-3 flex items-center gap-3 border-t border-line pt-3">
+            <Link
+              href="/post"
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-[44px] items-center rounded-btn bg-brand px-4 text-sm font-semibold text-white"
+            >
+              Sell
+            </Link>
             <ThemeToggle />
             <NotificationBell />
             {session?.user ? (
